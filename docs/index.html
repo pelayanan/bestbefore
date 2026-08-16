@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BestBefore — Smart Pantry &amp; Expiry Tracker</title>
+  <style>
+    :root { --green: #4caf50; --lime: #aeea00; --ink: #18231b; --muted: #647067; --surface: #f6f8f4; --line: #dfe8df; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--surface); font: 16px/1.6 Arial, sans-serif; }
+    header { padding: 72px 24px 64px; color: white; background: linear-gradient(135deg, #2e7d32, var(--green) 58%, var(--lime)); }
+    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    h1 { max-width: 760px; margin: 0 0 14px; font-size: clamp(2.3rem, 6vw, 4.7rem); line-height: 1.02; letter-spacing: -0.05em; }
+    header p { max-width: 680px; margin: 0; font-size: 1.2rem; color: rgba(255,255,255,.9); }
+    main { padding: 48px 0 80px; }
+    .intro, .flow { padding: 28px; margin-bottom: 32px; background: white; border: 1px solid var(--line); border-radius: 22px; }
+    h2 { margin: 0 0 12px; font-size: 1.7rem; }
+    h3 { margin: 0 0 8px; font-size: 1.35rem; }
+    .intro p, .flow p { margin: 0; color: var(--muted); }
+    .icon-concept { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+    .mark { display: grid; width: 72px; height: 72px; place-items: center; border-radius: 22px; color: white; background: linear-gradient(135deg, var(--green), var(--lime)); font-size: 2rem; }
+    .screens { display: grid; gap: 28px; }
+    .screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); gap: 28px; align-items: center; padding: 22px; background: white; border: 1px solid var(--line); border-radius: 22px; }
+    .screen:nth-child(even) .copy { order: 2; }
+    .screen img { display: block; width: 100%; max-height: 620px; object-fit: contain; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: .75rem; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+    .copy p { margin: 0; color: var(--muted); }
+    .flow ol { margin: 16px 0 0; padding-left: 22px; color: var(--muted); }
+    footer { padding: 24px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) { .screen { grid-template-columns: 1fr; } .screen:nth-child(even) .copy { order: initial; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow" style="color:#eaffb2">Productivity · Lifestyle</p>
+      <h1>BestBefore</h1>
+      <p>Never waste food again. A calm, visual pantry tracker for expiry dates, reminders, and better household habits.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h2>App overview</h2>
+      <p>BestBefore helps households record items across the fridge, freezer, and pantry, sort food by urgency, mark items as used or wasted, and understand progress through simple statistics. The Flutter implementation includes onboarding, local preferences for onboarding/theme/reminder settings, search and filters, barcode-scan demo autofill, item editing and deletion, status actions, stats, and settings.</p>
+      <div class="icon-concept" style="margin-top:22px">
+        <div class="mark">◷</div>
+        <div><h3>Icon concept</h3><p>A minimal food-storage silhouette paired with a small clock accent. The soft green-to-lime gradient communicates freshness and the clock communicates time-aware food tracking.</p></div>
+      </div>
+    </section>
+
+    <section class="flow">
+      <h2>Navigation flow</h2>
+      <p>The primary flow keeps the most urgent items one tap away while preserving access to every major area.</p>
+      <ol>
+        <li>Onboarding: Track what you have → Get reminded before it is too late → See how much you save → Get started.</li>
+        <li>Home: search/filter pantry items, open an item card, or navigate to Add, Stats, and Settings.</li>
+        <li>Add: enter item details, choose a category and expiry date, optionally scan, then save back to Home.</li>
+        <li>Item detail: mark Used or Wasted, edit, delete, or return to Home.</li>
+        <li>Stats and Settings remain reachable through the bottom navigation bar.</li>
+      </ol>
+    </section>
+
+    <section class="screens">
+      <article class="screen"><div class="copy"><p class="eyebrow">Screen 1</p><h2>Splash &amp; onboarding</h2><p>Introduces the three core benefits of BestBefore, explains the value proposition in short steps, and ends with a clear Get started action.</p></div><img src="screenshots/01_onboarding.png" alt="BestBefore onboarding screen"></article>
+      <article class="screen"><div class="copy"><p class="eyebrow">Screen 2</p><h2>Home / Dashboard</h2><p>Groups active food into Expiring today, This week, and Fresh sections. Each card shows a category icon, name, quantity, and color-coded urgency label.</p></div><img src="screenshots/02_home_dashboard.png" alt="BestBefore home dashboard"></article>
+      <article class="screen"><div class="copy"><p class="eyebrow">Screen 3</p><h2>Add new item</h2><p>Captures the required name, category, quantity, average price, and expiry date. Photo and barcode entry are supported as optional actions, with barcode scan demo autofill for local testing.</p></div><img src="screenshots/03_add_item.png" alt="BestBefore add item screen"></article>
+      <article class="screen"><div class="copy"><p class="eyebrow">Screen 4</p><h2>Item detail</h2><p>Shows the selected item’s category, quantity, expiry countdown, and actions to mark it Used, mark it Wasted, edit it, or delete it.</p></div><img src="screenshots/04_item_detail.png" alt="BestBefore item detail screen"></article>
+      <article class="screen"><div class="copy"><p class="eyebrow">Screen 5</p><h2>Stats &amp; insights</h2><p>Summarizes estimated money saved, no-waste streak, a weekly Used vs. Wasted bar chart, food-saved progress, and a practical kitchen tip.</p></div><img src="screenshots/05_stats.png" alt="BestBefore stats and insights screen"></article>
+      <article class="screen"><div class="copy"><p class="eyebrow">Screen 6</p><h2>Settings</h2><p>Provides configurable reminder lead time, Light/Dark/System theme selection, category management information, clear-data confirmation, and an About dialog.</p></div><img src="screenshots/06_settings.png" alt="BestBefore settings screen"></article>
+    </section>
+  </main>
+  <footer>BestBefore · Flutter Android/Web implementation · Never waste food again.</footer>
+</body>
+</html>
